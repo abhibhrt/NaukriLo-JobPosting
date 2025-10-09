@@ -1,0 +1,60 @@
+Database Models
+
+models: 1. user, 2. admins, 3. jobs, 4. applications
+
+1. user
+    primary:
+        name,
+        email,
+        number,
+        password,
+    secondary:
+        address:
+            street,
+            city,
+            pincode,
+            state,
+        resume,
+        skills,
+        education:
+            university,
+            course,
+            department,
+            yop,
+        experience:
+            experience,
+            company,
+            role,
+            salary,
+            notice period,
+        application:
+            jobid,
+
+2. admin
+    username: abhibhrt,
+    name: Abhishek Bharti,
+    email: adjack720@gmail.com,
+    password: Bharti&25,
+    role: superadmin,
+
+3. jobs
+    jd - url,
+    title,
+    company,
+    website,
+    description,
+    eligibility,
+    jobtype - fte/intern,
+    jobrole,
+    salary:
+        type - pm/pa,
+        value - 12000,
+    company logo,
+    jobmode - remote/hybrid/onsite,
+    location,
+    duration - fte/3 month etc,
+
+4. applications
+    jobid,
+    userid
+    date,

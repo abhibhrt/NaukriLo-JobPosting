@@ -1,0 +1,117 @@
+/* Footer - Mobile First Approach */
+.footer-section {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  padding: 2rem 1rem 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.footer-brand h2 {
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-brand p {
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.footer-links a {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: var(--color-primary);
+}
+
+.footer-contact p {
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.footer-socials a {
+  color: var(--color-text-secondary);
+  font-size: 1.25rem;
+  transition: color 0.2s;
+}
+
+.footer-socials a:hover {
+  color: var(--color-primary);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding: 1.5rem 0;
+  margin-top: 2rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+/* Tablet View */
+@media (min-width: 768px) {
+  .footer-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    flex-basis: 100%;
+  }
+
+  .footer-links,
+  .footer-contact {
+    flex-basis: calc(50% - 1rem);
+  }
+}
+
+/* Desktop View */
+@media (min-width: 1024px) {
+  .footer-brand {
+    flex-basis: calc(40% - 2rem);
+  }
+
+  .footer-links {
+    flex-basis: calc(30% - 2rem);
+  }
+
+  .footer-contact {
+    flex-basis: calc(30% - 2rem);
+  }
+}
