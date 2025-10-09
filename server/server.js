@@ -21,7 +21,7 @@ app.use(helmet());
 
 // CORS (configure in prod: whitelist domains)
 app.use(cors({
-    origin: "*"
+    origin: "https://naukrilo.vercel.app"
 }));
 
 // compress responses
