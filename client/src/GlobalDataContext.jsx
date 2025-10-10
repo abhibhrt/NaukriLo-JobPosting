@@ -40,6 +40,7 @@ const fetchWithTimeout = async (resource, options = {}, timeout = 15000, retries
 };
 
 export const GlobalDataProvider = ({ children }) => {
+  const apiUrl = import.meta.env.VITE_API_URL;
   const { showAlert, AlertComponent } = useAlert();
 
   const [jobs, setJobs] = useState([]);
@@ -59,10 +60,10 @@ export const GlobalDataProvider = ({ children }) => {
     try {
       // Run all fetches safely with Promise.allSettled
       const results = await Promise.allSettled([
-        fetchWithTimeout("/api/jobs"),
-        fetchWithTimeout("/api/candidates/applications"),
-        fetchWithTimeout("/api/reviews"),
-        fetchWithTimeout("/api/updates")
+        fetchWithTimeout(`${apiUrl}/jobs`),
+        fetchWithTimeout(`${apiUrl}/candidates/applications`),
+        fetchWithTimeout(`${apiUrl}/reviews`),
+        fetchWithTimeout(`${apiUrl}/updates`)
       ]);
 
       const [jobsRes, candidatesRes, reviewsRes, updatesRes] = results;
@@ -107,7 +108,7 @@ export const GlobalDataProvider = ({ children }) => {
       const delay = Math.max(0, MIN_LOADING_TIME - elapsed);
       setTimeout(() => setLoading(false), delay);
     }
-  }, [showAlert]);
+  }, [apiUrl, showAlert]);
 
   useEffect(() => {
     fetchInitialData();

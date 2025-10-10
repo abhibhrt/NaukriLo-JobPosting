@@ -28,7 +28,7 @@ const AdminAuth = ({ onLoginSuccess }) => {
     setLoginError('');
 
     try {
-      const response = await fetch(`/api/admin/login`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
@@ -57,7 +57,7 @@ const AdminAuth = ({ onLoginSuccess }) => {
     setPasswordMessage('');
 
     try {
-      const response = await fetch(`/api/auth/change-password`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/change-password`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, oldPassword, newPassword }),
