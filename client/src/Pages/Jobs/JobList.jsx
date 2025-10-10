@@ -5,7 +5,7 @@ import ApplyForm from '../../components/Forms/ApplyForm';
 import JobPopup from '../../components/JobPopup/JobPopup';
 import { Helmet } from "react-helmet";
 
-// ✅ Import React Icons
+//  Import React Icons
 import { FiBriefcase, FiMapPin, FiMonitor, FiDollarSign, FiUser, FiLayers } from "react-icons/fi";
 import { FaBuilding } from "react-icons/fa";
 

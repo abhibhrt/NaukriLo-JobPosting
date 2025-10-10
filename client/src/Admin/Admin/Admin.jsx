@@ -11,7 +11,7 @@ const Admin = () => {
     const userInfo = JSON.parse(localStorage.getItem('user-info'));
     const fetchAdmin = async () => {
       try {
-        const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/self`, {
+        const response = await fetch(`/api/admin/self`, {
           method: "GET",
           headers: {
             "Content-Type": "application/json",

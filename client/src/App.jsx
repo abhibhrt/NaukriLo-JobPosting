@@ -66,7 +66,7 @@ function App() {
             <Footer />
           </Suspense>
           <div className="whatsapp-icon">
-            <a href="https://whatsapp.com/channel/0029Vb5wEZPFCCodX8MMlz0U" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+            <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
               <FaWhatsapp size={55} color="#00ff33ff" />
             </a>
           </div>

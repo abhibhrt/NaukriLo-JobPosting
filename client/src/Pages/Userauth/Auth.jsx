@@ -18,7 +18,7 @@ const UserAuth = () => {
   }
 
   return (
-    <div className="auth-page">
+    <div className="auth-page page-section">
       {!showSignup ? (
         <Signin switchToSignup={() => setShowSignup(true)} />
       ) : (

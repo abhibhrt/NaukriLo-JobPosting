@@ -1,7 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_URL;
-
 export const signupUser = async (data) => {
-  const res = await fetch(`${API_BASE}/users/signup`, {
+  const res = await fetch(`/api/users/signup`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -10,7 +8,7 @@ export const signupUser = async (data) => {
 };
 
 export const signinUser = async (data) => {
-  const res = await fetch(`${API_BASE}/users/signin`, {
+  const res = await fetch(`/api/users/signin`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(data),
@@ -19,14 +17,14 @@ export const signinUser = async (data) => {
 };
 
 export const getUserProfile = async (token) => {
-  const res = await fetch(`${API_BASE}/users/me`, {
+  const res = await fetch(`/api/users/me`, {
     headers: { "Authorization": `Bearer ${token}` },
   });
   return res.json();
 };
 
 export const updateUserProfile = async (data, token) => {
-  const res = await fetch(`${API_BASE}/users/update`, {
+  const res = await fetch(`/api/users/update`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
@@ -38,7 +36,7 @@ export const updateUserProfile = async (data, token) => {
 };
 
 export const getUserApplications = async (token) => {
-  const res = await fetch(`${API_BASE}/applications/my`, {
+  const res = await fetch(`/api/applications/my`, {
     headers: { "Authorization": `Bearer ${token}` },
   });
   return res.json();
