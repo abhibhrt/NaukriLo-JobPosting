@@ -44,8 +44,6 @@ export const GlobalDataProvider = ({ children }) => {
   const { showAlert, AlertComponent } = useAlert();
 
   const [jobs, setJobs] = useState([]);
-  const [candidates, setCandidates] = useState([]);
-  const [reviews, setReviews] = useState([]);
   const [updates, setUpdates] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -61,30 +59,16 @@ export const GlobalDataProvider = ({ children }) => {
       // Run all fetches safely with Promise.allSettled
       const results = await Promise.allSettled([
         fetchWithTimeout(`${apiUrl}/jobs`),
-        fetchWithTimeout(`${apiUrl}/candidates/applications`),
-        fetchWithTimeout(`${apiUrl}/reviews`),
-        fetchWithTimeout(`${apiUrl}/updates`)
+        fetchWithTimeout(`${apiUrl}/health`)
       ]);
 
-      const [jobsRes, candidatesRes, reviewsRes, updatesRes] = results;
+      const [jobsRes, updatesRes] = results;
 
       // Each one handled safely
       if (jobsRes.status === 'fulfilled') {
         setJobs(jobsRes.value.data || jobsRes.value);
       } else {
         showAlert('Failed to load jobs.', 'error');
-      }
-
-      if (candidatesRes.status === 'fulfilled') {
-        setCandidates(candidatesRes.value);
-      } else {
-        showAlert('Failed to load candidates.', 'error');
-      }
-
-      if (reviewsRes.status === 'fulfilled') {
-        setReviews(reviewsRes.value);
-      } else {
-        showAlert('Failed to load reviews.', 'error');
       }
 
       if (updatesRes.status === 'fulfilled') {
@@ -118,8 +102,6 @@ export const GlobalDataProvider = ({ children }) => {
     <GlobalDataContext.Provider
       value={{
         jobs,
-        candidates,
-        reviews,
         updates,
         loading,
         error,

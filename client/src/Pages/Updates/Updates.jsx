@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { useGlobalData } from '../../GlobalDataContext';
 import './updates.css';
 
 const Updates = () => {
-  const { updates, loading } = useGlobalData();
+  const updates = [];
+  const [loading, setLoading] = useState(false)
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [currentMonth, setCurrentMonth] = useState(new Date().getMonth());
   const [currentYear, setCurrentYear] = useState(new Date().getFullYear());

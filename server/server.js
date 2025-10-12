@@ -11,10 +11,11 @@ import userRoutes from "./routes/users.route.js";
 import jobsRoutes from "./routes/jobs.route.js";
 import applicationRoute from "./routes/application.route.js";
 import adminRoute from "./routes/admin.route.js";
+import reviewRoute from "./routes/reviews.route.js";
 
 dotenv.config();
 const app = express();
- 
+
 // --- Middleware ---
 // security headers
 app.use(helmet());
@@ -41,7 +42,7 @@ if (process.env.NODE_ENV !== "test") {
 // rate limiter (to prevent brute force on auth routes)
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 100,
+    max: 20,
     standardHeaders: true,
     legacyHeaders: false,
 });
@@ -51,9 +52,10 @@ app.use("/api/users", apiLimiter, userRoutes);
 app.use("/api/jobs", apiLimiter, jobsRoutes);
 app.use("/api/applications", apiLimiter, applicationRoute);
 app.use("/api/admin", adminRoute);
+app.use("/api/reviews", apiLimiter, reviewRoute);
 
 // Health check route (useful for uptime monitoring)
-app.get("/health", (req, res) => {
+app.get("/api/health", (req, res) => {
     res.json({ status: "ok", uptime: process.uptime() });
 });
 
